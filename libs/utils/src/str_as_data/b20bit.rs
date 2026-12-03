@@ -252,19 +252,20 @@ fn pack_code(prefix: u16, suffix: u8) -> u32 {
 
 /// Converts a half-chunk into a 20-bit code.
 fn half_chunk_to_code(chunk: [u8; HALF]) -> u32 {
-    pack_code(u16::from_le_bytes([chunk[0], chunk[1]]), 0)
+    pack_code(u16::from_le_bytes(chunk), 0)
 }
 
 /// Converts a full chunk into two 20-bit codes.
 ///
 /// The nibbles of the 3rd byte are encoded as the suffixes.
 fn chunk_to_codes(chunk: [u8; FULL]) -> [u32; PACK] {
+    // only one `..` per slice pattern
+    let [left @ .., middle, _, _] = chunk;
+    let [_, _, _, right @ ..] = chunk;
+
     [
-        pack_code(u16::from_le_bytes([chunk[0], chunk[1]]), chunk[2] & 0xF),
-        pack_code(
-            u16::from_le_bytes([chunk[3], chunk[4]]),
-            (chunk[2] & 0xF0) >> 4,
-        ),
+        pack_code(u16::from_le_bytes(left), middle & 0xF),
+        pack_code(u16::from_le_bytes(right), (middle & 0xF0) >> 4),
     ]
 }
 
