@@ -26,8 +26,8 @@
 //! - `list`: variable length sequences, f.e. slices, [`str`], and [`Vec`]
 //! - `struct`: regular structs, even when empty
 //! - `tuple`: arrays, tuples, tuple structs, and new-type structs
-//! - `enum`: enums, no matter their data; for [`Option`], variant 0 is [`None`]
-//!   and variant 1 is [`Some`]
+//! - `enum`: enums, no matter their data; for [`Option`], variant 0 is [`None`] and variant 1 is
+//!   [`Some`]
 //! - `map`: map-like sequences, f.e. [`HashMap`](std::collections::HashMap)
 //! - `unit`: `()`, empty arrays, and unit structs
 //!
@@ -37,27 +37,22 @@
 //! The following things should be considered when attributing your types:
 //!
 //! - Field, struct, and variant names are omitted.
-//! - Attribute ZST marker fields with `#[serde(skip)]` so they are ignored in
-//!   the format.
+//! - Attribute ZST marker fields with `#[serde(skip)]` so they are ignored in the format.
 //! - `#[serde(default)]` on non-trailing fields is useless.
-//! - The `#[serde(skip_*)]` attributes will break deserialization.
-//!   `#[serde(skip)]` is fine because it's symmetrical, but adding/removing it
-//!   will change the format.
-//! - `#[serde(untagged)]` is unsupported because it omits data needed for
-//!   deserialization later.
-//! - `#[serde(flatten)]` is unsupported because it means the container does not
-//!   provide all data needed during serialization.
+//! - The `#[serde(skip_*)]` attributes will break deserialization. `#[serde(skip)]` is fine because
+//!   it's symmetrical, but adding/removing it will change the format.
+//! - `#[serde(untagged)]` is unsupported because it omits data needed for deserialization later.
+//! - `#[serde(flatten)]` is unsupported because it means the container does not provide all data
+//!   needed during serialization.
 //!
 //! Additionally, the following should be considered for manual [`Serialize`]
 //! and [`Deserialize`] implementations:
 //!
-//! - [`Serialize`] implementations must provide _accurate_ lengths to
-//!   [`Serializer`]. Omitting them is not allowed either.
-//! - [`Deserialize`] implementations must not call
-//!   `Deserializer::deserialize_any` or
+//! - [`Serialize`] implementations must provide _accurate_ lengths to [`Serializer`]. Omitting them
+//!   is not allowed either.
+//! - [`Deserialize`] implementations must not call `Deserializer::deserialize_any` or
 //!   `Deserializer::deserialize_ignored_any`.
-//! - [`Deserialize`] implementations must read structs, tuples, sequences, and
-//!   maps to completion.
+//! - [`Deserialize`] implementations must read structs, tuples, sequences, and maps to completion.
 //!
 //! [`Serialize`]: serde_core::Serialize
 //! [`Deserialize`]: serde_core::Deserialize
@@ -73,25 +68,22 @@
 //!
 //! The following changes are format-compatible:
 //!
-//! - Adding fields to the end of a `struct`, if they are `#[serde(default)]`.
-//!   Note that you must attribute [`Option`] fields too.
+//! - Adding fields to the end of a `struct`, if they are `#[serde(default)]`. Note that you must
+//!   attribute [`Option`] fields too.
 //! - Inlining a `tuple` into another `tuple` (or vice versa).
 //! - Swapping out types with the same representation.
 //! - Adding new enum variants to the end.
-//! - Extending integer types (i.e. [`u16`] to [`u32`] is OK), unless the
-//!   original type is `byte`.
-//! - Replacing a type to a new-type wrapper around it or vice versa is
-//!   compatible.
+//! - Extending integer types (i.e. [`u16`] to [`u32`] is OK), unless the original type is `byte`.
+//! - Replacing a type to a new-type wrapper around it or vice versa is compatible.
 //! - Converting an [`Option<T>`] to a [`Vec<T>`] or other compatible list type.
 //!
 //! The following changes are format-incompatible:
 //!
-//! - Adding fields in a `struct` anywhere other than the end or without
-//!   `#[serde(default)]`.
+//! - Adding fields in a `struct` anywhere other than the end or without `#[serde(default)]`.
 //! - Adding non-`unit` fields to `tuple`.
-//! - Changing the sign of an integer (i.e [`u16`] to [`i16`] is not OK). This
-//!   would not break deserialization but will change the value, even when the
-//!   old value would be in range for the new type.
+//! - Changing the sign of an integer (i.e [`u16`] to [`i16`] is not OK). This would not break
+//!   deserialization but will change the value, even when the old value would be in range for the
+//!   new type.
 //! - Adding or removing `#[serde(skip)]`.
 //!
 //! Do note that even the format-compatible changes aren't necessarily
@@ -127,6 +119,8 @@
 //! [`ciborium`]: <https://github.com/enarx/ciborium>
 #![warn(missing_docs)]
 
+#[cfg(doc)]
+pub mod _wire_format;
 pub mod compat;
 pub mod de;
 mod error;
@@ -135,8 +129,6 @@ mod read;
 pub mod ser;
 #[cfg(test)]
 mod tests;
-#[cfg(doc)]
-pub mod wire_format;
 
 pub use de::{Deserializer, from_reader, from_slice};
 pub use error::{Error, Result};

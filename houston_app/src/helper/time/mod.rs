@@ -28,7 +28,7 @@ pub fn get_startup_time() -> Timestamp {
     STARTUP_TIME.get().copied().unwrap_or(Timestamp::UNIX_EPOCH)
 }
 
-/// Parses a [`Duration`] from a string in the format `d?.hh:mm:ss`. If parsing
+/// Parses a [`SignedDuration`] from a string in the format `d?.hh:mm:ss`. If parsing
 /// fails, returns [`None`].
 ///
 /// The minute and second components must be between 0 and 59 but may be single

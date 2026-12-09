@@ -24,8 +24,7 @@
 //! - `tuple[A..]`: homogenous `tuple` where all values are `A`
 //! - `tuple[A, B]`: heteregenous `tuple` with values `A` and `B`
 //! - `tuple[*]`: heteregenous `tuple` with unknown types
-//! - `map[K, V]`: homogenous `map` where all keys are `K` and all values are
-//!   `V`
+//! - `map[K, V]`: homogenous `map` where all keys are `K` and all values are `V`
 //! - `map[?, ?]`: `map` with unknown types
 //! - `enum(T)`: `enum` variant with variant data `T`
 //!
@@ -33,8 +32,12 @@
 //!
 //! - `map[K, V]` = `list[tuple[K, V]]`
 //! - `enum(T)` = `tuple[uint, T]`
-//! - `struct` = `list[*]`
 //! - `unit` = `tuple[]`
+//!
+//! The following types are encoded identically if their expectations are upheld:
+//!
+//! - `struct` = `list[?]`
+//! - `list[T]` = `tuple[uint, T..]`
 //!
 //! # Serde Mapping
 //!
@@ -52,7 +55,7 @@
 //! | `unit`, `unit_struct`   | `unit`           | - |
 //! | `newtype_struct<T>`     | `T`              | Transparent as `T`. |
 //! | `newtype_variant<T>`    | `enum(T)`        | - |
-//! | `seq`                   | `list[*]`        | Types determined by [`Serialize`] & [`Deserialize`]. |
+//! | `seq`                   | `list[?]`        | Types determined by [`Serialize`] & [`Deserialize`]. |
 //! | `tuple`, `tuple_struct` | `tuple[*]`       | Types determined by [`Serialize`] & [`Deserialize`]. |
 //! | `tuple_variant`         | `enum(tuple[*])` | Types determined by [`Serialize`] & [`Deserialize`]. |
 //! | `map`                   | `map[?, ?]`      | Types determined by [`Serialize`] & [`Deserialize`]. |

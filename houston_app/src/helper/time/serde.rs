@@ -7,7 +7,7 @@ use serde_with::DeserializeAs;
 
 use super::parse_dhms_duration;
 
-/// Allows deserializing [`Duration`] from a string in the format `d?.hh:mm:ss`.
+/// Allows deserializing [`SignedDuration`] from a string in the format `d?.hh:mm:ss`.
 ///
 /// This follows the same logic as the [`parse_dhms_duration`] function.
 pub enum DhmsDuration {}
