@@ -477,6 +477,24 @@ fn get_barrage(lua: &Lua, weapon_id: u32, weapon_data: &LuaTable) -> LuaResult<B
     })
 }
 
+fn get_bullet_hit_count(bullet_id: u32, bullet: &LuaTable) -> LuaResult<u32> {
+    if let LuaValue::Table(hit_type) = bullet.get("hit_type")? {
+        let interval: Option<f64> = hit_type
+            .get("interval")
+            .with_context(context!("hit_type.interval in bullet {bullet_id}"))?;
+        let time: Option<f64> = hit_type
+            .get("time")
+            .with_context(context!("hit_type.time in bullet {bullet_id}"))?;
+
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        if let Some((interval, time)) = interval.zip(time) {
+            return Ok((time / interval) as u32);
+        }
+    }
+
+    Ok(1)
+}
+
 fn get_sub_barrage(
     lua: &Lua,
     bullets: &mut Vec<Bullet>,
@@ -512,7 +530,8 @@ fn get_sub_barrage(
         .get("primal_repeat")
         .with_context(context!("primal_repeat in barrage {barrage_id}"))?;
 
-    let amount = (senior_repeat.0 + 1) * (primal_repeat + 1) * parent_amount;
+    let hit_count = get_bullet_hit_count(bullet_id, &bullet)?;
+    let amount = (senior_repeat.0 + 1) * (primal_repeat + 1) * parent_amount * hit_count;
     *salvo_time += f64::from(senior_repeat.0 + 1) * senior_delay;
 
     let mut flags = BulletFlags::IGNORE_DIVE;
@@ -605,12 +624,14 @@ fn get_sub_barrage(
                     .get("randomOffsetZ")
                     .with_context(context!("randomOffsetZ in bullet {bullet_id}"))?;
 
+                let hit_range = hit_type
+                    .get("range")
+                    .with_context(context!("range in bullet {bullet_id}"))?;
+
                 BulletExtra::Spread(BulletSpread {
                     spread_x: spread_x.unwrap_or_default(),
                     spread_y: spread_y.unwrap_or_default(),
-                    hit_range: hit_type
-                        .get("range")
-                        .with_context(context!("range in bullet {bullet_id}"))?,
+                    hit_range,
                 })
             },
             BulletKind::Beam => {

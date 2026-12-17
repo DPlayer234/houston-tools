@@ -24,7 +24,7 @@ const-builder = "0.2.0"
 dashmap = "6.2.1"
 extract_map = "0.3.1"
 indexmap = { version = "2.14.0", features = ["serde"] }
-jiff = { version = "1.0.3", default-features = false, features = ["std", "perf-inline", "serde"] }
+jiff = { version = "1.1.1", default-features = false, features = ["std", "perf-inline", "serde"] }
 log = "0.4.27"
 lru = { version = "0.19.2", default-features = false }
 rand = "0.10.3"
@@ -56,11 +56,11 @@ features = [
 ]
 
 [dependencies.mongodb]
-version = "3.9.1"
+version = "3.11.0"
 default-features = false
 features = [
     "compat-3-3-0", "bson-3",
-    "dns-resolver", "rustls-tls-aws-lc",
+    "dns-resolver", "rustls-tls",
 ]
 
 [dependencies.log4rs]

@@ -422,10 +422,7 @@ async fn message_delete_inner(
 
         // delete the associated pins
         for pin_id in item.pin_messages {
-            let res = board
-                .channel
-                .delete_message(&ctx.http, pin_id, Some("pin source deleted"))
-                .await;
+            let res = board.channel.delete_message(&ctx.http, pin_id).await;
 
             if let Err(why) = res {
                 log::warn!(
