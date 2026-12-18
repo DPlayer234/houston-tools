@@ -80,6 +80,7 @@ const LOG_PREFIX: &str = "```ansi\n";
 // new-line already, this will ensure the formatting is correct. and if it did,
 // discord won't render two new-lines anyways
 const LOG_SUFFIX: &str = "\n```";
+const LOG_SUFFIX_AFTER_NL: &str = "```";
 
 // Discord messages are limited to 2000 characters.
 // the prefix is already included in this limit since it has been added already,
@@ -263,7 +264,13 @@ async fn worker(webhook: WebhookClient, receiver: Receiver<Msg>, config: InnerCo
             }
         }
 
-        text.push_str(LOG_SUFFIX);
+        let log_suffix = if text.ends_with('\n') {
+            LOG_SUFFIX_AFTER_NL
+        } else {
+            LOG_SUFFIX
+        };
+
+        text.push_str(log_suffix);
 
         let res = webhook
             .http
